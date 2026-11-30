@@ -12,7 +12,6 @@ import {
   IconButton,
   Screen,
   ScreenHeader,
-  SegmentedControl,
 } from '@/components/ui';
 import { Borders, Spacing } from '@/constants/theme';
 import { useThemeColors } from '@/hooks/use-theme-color';
@@ -167,11 +166,11 @@ export default function FilterSheetScreen() {
       contentStyle={{ gap: Spacing.lg }}
     >
       <Section title="Catégorie">
-        <SegmentedControl label="Catégorie" options={TYPE_OPTIONS} value={type} onChange={setType} />
+        <ChipGroup label="Catégorie" options={TYPE_OPTIONS} value={type} onChange={setType} />
       </Section>
 
       <Section title="Type d'annonce">
-        <SegmentedControl label="Type d'annonce" options={AD_TYPE_OPTIONS} value={adType} onChange={setAdType} />
+        <ChipGroup label="Type d'annonce" options={AD_TYPE_OPTIONS} value={adType} onChange={setAdType} />
       </Section>
 
       <Section title="Budget">

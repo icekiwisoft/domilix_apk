@@ -37,21 +37,22 @@ function measure(id: string) {
   });
 }
 
-function Finger() {
+function Finger({ fromAbove }: { fromAbove: boolean }) {
   const offset = useSharedValue(0);
   useEffect(() => {
     offset.value = withRepeat(
       withSequence(
-        withTiming(-10, { duration: 450, easing: Easing.out(Easing.quad) }),
+        withTiming(fromAbove ? -10 : 10, { duration: 450, easing: Easing.out(Easing.quad) }),
         withTiming(0, { duration: 450, easing: Easing.in(Easing.quad) }),
       ),
       -1,
     );
-  }, [offset]);
+  }, [fromAbove, offset]);
   const style = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
   return (
     <Animated.View style={[styles.finger, style]}>
-      <MaterialIcons name="touch-app" size={46} color="#ffffff" />
+      <MaterialIcons name="touch-app" size={46} color="#ffffff"
+        style={fromAbove ? { transform: [{ rotate: '180deg' }] } : undefined} />
     </Animated.View>
   );
 }
@@ -110,11 +111,14 @@ export function GuidedTour({ tourId, steps, delay = 900, enabled = true }: {
     height: rect.height + PADDING * 2,
   };
   const fingerX = Math.min(screenW - 54, Math.max(4, rect.x + rect.width / 2 - 23));
-  const fingerY = Math.min(screenH - 60, hole.y + hole.height - 18);
-  const tooltipBelow = hole.y + hole.height + 230 < screenH;
+  const fromAbove = step.target.startsWith('tab-');
+  const fingerY = fromAbove
+    ? Math.max(10, hole.y - 40)
+    : Math.min(screenH - 60, hole.y + hole.height - 18);
+  const tooltipBelow = !fromAbove && hole.y + hole.height + 230 < screenH;
   const tooltipStyle = tooltipBelow
     ? { top: fingerY + 52 }
-    : { bottom: screenH - hole.y + 12 };
+    : { bottom: screenH - (fromAbove ? fingerY - 18 : hole.y) + 12 };
 
   return (
     <Modal transparent visible animationType="fade" statusBarTranslucent onRequestClose={finish}>
@@ -131,7 +135,7 @@ export function GuidedTour({ tourId, steps, delay = 900, enabled = true }: {
         />
 
         <View pointerEvents="none" style={{ position: 'absolute', left: fingerX, top: fingerY }}>
-          <Finger />
+          <Finger fromAbove={fromAbove} />
         </View>
 
         <View style={[styles.tooltip, tooltipStyle, { backgroundColor: C.surface }]}>

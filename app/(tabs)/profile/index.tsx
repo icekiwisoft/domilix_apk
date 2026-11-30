@@ -5,6 +5,7 @@ import { Linking, View, useWindowDimensions } from 'react-native';
 
 import {
   AppText,
+  AppVersion,
   Avatar,
   Badge,
   Button,
@@ -124,6 +125,7 @@ export default function ProfileScreen() {
           title="Votre espace personnel"
           subtitle="Connectez-vous pour gérer votre profil, vos annonces et vos packs Domicoin."
         />
+        <AppVersion />
       </Screen>
     );
   }
@@ -290,6 +292,8 @@ export default function ProfileScreen() {
           onPress={() => setLogoutDialogVisible(true)}
         />
       </Section>
+
+      <AppVersion />
 
       <Dialog
         visible={logoutDialogVisible}

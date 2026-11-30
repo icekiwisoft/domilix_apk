@@ -405,7 +405,7 @@ export default function HomeScreen() {
         <TourTarget id="home-categories">
           <ChipGroup
             label="Catégorie"
-            layout="wrap"
+            layout="scroll"
             options={CATEGORIES}
             // The home screen lists real estate: Immobilier shows as the current one.
             value="realestate"

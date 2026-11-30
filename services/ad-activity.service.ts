@@ -11,6 +11,7 @@ export type AdOrder = {
   devise: string;
   ad_type: AdType;
   period: string | null;
+  deposit_quote?: { amount: string; remaining_amount: string } | null;
   title: string;
   city: string;
 };

@@ -98,7 +98,7 @@ jobs:
         run: |
           # Ubuntu 26.04 forbids a system-wide pip install (PEP 668): use a venv.
           python3 -m venv "$RUNNER_TEMP/play"
-          "$RUNNER_TEMP/play/bin/pip" install --quiet google-auth==2.35.0
+          "$RUNNER_TEMP/play/bin/pip" install --quiet 'google-auth[requests]==2.35.0'
           release_name="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF" != refs/tags/v* ]]; then release_name="manual-${{ github.run_number }}"; fi
           "$RUNNER_TEMP/play/bin/python" .github/scripts/play_upload.py domilix-${{ github.run_number }}.aab com.jack0237.domilix internal "$release_name"

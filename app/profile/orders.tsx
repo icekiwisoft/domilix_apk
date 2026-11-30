@@ -26,12 +26,21 @@ export default function OrdersScreen() {
   const items = orders.data ?? [];
 
   function renderOrder(order: AdOrder) {
+    const formatAmount = (amount: string) => Number(amount).toLocaleString('fr-FR', { maximumFractionDigits: 6 });
     return (
       <Card key={order.id} outlined>
         <AppText variant="bodyStrong">{order.title}</AppText>
         {order.city ? <AppText variant="bodySm">{order.city}</AppText> : null}
         <AppText variant="label" color="onSurfaceVariant">{order.ad_type === 'location' ? 'Location' : 'Achat'}</AppText>
         <PriceTag amount={Number(order.price)} currency={order.devise} period={order.period} size="sm" />
+        {order.deposit_quote ? (
+          <View style={{ gap: Spacing.xxs }}>
+            <AppText variant="bodyStrong">Acompte estimé : {formatAmount(order.deposit_quote.amount)} FCFA</AppText>
+            <AppText variant="bodySm" color="onSurfaceVariant">
+              Solde après acompte : {formatAmount(order.deposit_quote.remaining_amount)} FCFA
+            </AppText>
+          </View>
+        ) : null}
         <Button variant="text" label="Voir l’annonce" onPress={() => router.push(`/announces/${order.ad_id}`)} />
         {order.status === 'cart' ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm }}>
